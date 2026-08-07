@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Sidebar from './components/Sidebar';
 import WizardContainer from './components/wizard/WizardContainer';
 import StaticFailureContainer from './components/wizard/stress/StaticFailureContainer';
+import FatigueFailureContainer from './components/wizard/fatigue/FatigueFailureContainer';
 import { Construction } from 'lucide-react';
 
 function ComingSoonPlaceholder({ moduleName }) {
@@ -27,7 +28,7 @@ export default function App() {
       case 'static-failure':
         return <StaticFailureContainer />;
       case 'fatigue-criteria':
-        return <ComingSoonPlaceholder moduleName="Fatigue Failure Criteria" />;
+        return <FatigueFailureContainer />;
       case 'shaft-design':
         return <ComingSoonPlaceholder moduleName="Shaft Design" />;
       case 'fastener-design':

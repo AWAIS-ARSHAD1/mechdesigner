@@ -157,6 +157,32 @@ export default function KdStep({ wizardData, updateData }) {
             </button>
           ))}
         </div>
+
+        {/* DBTT Warning */}
+        {material && material.DBTT_C !== null && (
+          <div className="mt-4">
+            {(() => {
+              const currentTempC = unit === 'C' ? tempNum : (tempNum - 32) * 5 / 9;
+              if (currentTempC < material.DBTT_C) {
+                return (
+                  <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30">
+                    <div className="flex items-start gap-3">
+                      <AlertTriangle size={20} className="text-red-400 mt-0.5 flex-shrink-0" />
+                      <div>
+                        <div className="font-semibold text-red-300">Ductile-to-Brittle Transition Warning</div>
+                        <p className="text-sm mt-1 text-slate-300">
+                          The operating temperature ({currentTempC.toFixed(1)}°C) is below the material's DBTT ({material.DBTT_C}°C). 
+                          This material may exhibit brittle fracture characteristics and low impact toughness at this temperature.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              return null;
+            })()}
+          </div>
+        )}
       </div>
 
       {/* Non-ferrous ratio input — only when non-ferrous + elevated temp */}

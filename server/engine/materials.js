@@ -525,3 +525,5 @@ export function getCategories() {
     { id: 'copper',        label: 'Copper Alloy',     count: materials.filter(m => m.category === 'copper').length },
   ];
 }
+
+export { materials };

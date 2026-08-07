@@ -107,7 +107,7 @@ const modules = [
     id: 'fatigue-criteria',
     label: 'Fatigue Failure Criteria',
     icon: TrendingUp,
-    active: false,
+    active: true,
     description: 'Goodman, Gerber, Soderberg, ASME-elliptic',
   },
   {

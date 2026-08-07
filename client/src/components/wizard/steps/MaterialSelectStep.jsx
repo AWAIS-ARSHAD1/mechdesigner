@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { Search, ChevronRight, Layers, AlertTriangle } from 'lucide-react';
 import { fetchCategories, fetchMaterialsByCategory, searchMaterials } from '../../../services/api';
 import { useMachineDesign } from '../../../context/MachineDesignContext';
+import AshbyPlot from './AshbyPlot';
+import CTEMismatch from './CTEMismatch';
 
 const NON_FERROUS_IDS = ['aluminum', 'titanium', 'copper'];
 
@@ -258,6 +260,14 @@ export default function MaterialSelectStep({ wizardData, updateData, goNext }) {
       {!loading && searchResults && searchResults.length === 0 && (
         <div className="text-center py-8 text-slate-400 text-sm">
           No materials found matching "{searchQuery}"
+        </div>
+      )}
+
+      {/* New Features */}
+      {wizardData.material && (
+        <div className="pt-4 border-t border-slate-700/50 mt-4 space-y-4">
+          <AshbyPlot selectedMaterial={wizardData.material} materials={materials} />
+          <CTEMismatch selectedMaterial={wizardData.material} />
         </div>
       )}
     </div>
